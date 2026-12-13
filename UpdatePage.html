@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML & JavaScript Example</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    button { padding: 10px 15px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <h1 id="heading">Hello, World!</h1>
+  <p id="message">Click the button below to change this text.</p>
+  <button id="actionBtn">Click Me</button>
+
+  <!-- JavaScript placed at the end of body so HTML elements load first -->
+  <script>
+    const button = document.getElementById("actionBtn");
+    const message = document.getElementById("message");
+
+    button.addEventListener("click", function() {
+      message.textContent = "JavaScript successfully updated the HTML!";
+      message.style.color = "green";
+    });
+  </script>
+
+</body>
+</html>
