@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Student Portal</title>
+        
+        <style>
+            body{
+                font-family: Arial,sans-serif;
+                background: #eaf2ff;
+                margin:0;
+                text-align:center;
+
+            }
+            header{
+                background:#173b75;
+                color:white;
+                padding:20px;
+
+            }
+            nav{
+                background:#2856a6;
+                padding:12px;
+
+            }
+            .container{
+                padding:20px;
+            }
+            .card{
+                background:white;
+                padding:20px;
+                margin:15px auto;
+                max-width:500px;
+                border-radius:12px;
+                box-shadow:0 2px 8px #bbb;
+            
+            }
+            input,button{
+                padding:10px;
+                margin: 6px;
+                border: 1px solid #aaa;
+
+            }
+            button{
+                background: #333;
+                color:white;
+                cursor:pointer;
+
+            }
+            button:hover{
+                background: #202124;
+            }
+
+            .dark{
+                background:#333;
+                color:white;
+            }
+            .dark.card{
+                background: #333;
+                color:white;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Student Portal</h1>
+            <p>Welcome to BCA Student's Portal</p>
+            <p id="clock"></p>
+
+
+        </header>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#register">Register</a>
+            <a href="#marks">Marks</a>
+            <a href="#tasks">Tasks</a>
+        </nav>
+
+        <div class="container" id="home">
+            <!-- Interaction 1: Greeting-->
+             <div class="card">
+                <h2 id="greeting">Hello, Student</h2>
+                <button onclick="greetStudent()">Show Greeting</button>
+             </div>
+             <!--Interaction 2: dark mode-->
+             <div class="card">
+                <h2>Website Theme</h2>
+                <button onclick="toggleTheme()">Toggle Dark Mode</button>
+             </div>
+
+             <!--Interaction 3: Live Clock-->
+             <div class="card">
+                <h2>Current Time</h2>
+                <p id="time"></p>
+
+             </div>
+
+             <!--Interaction 4: Student Registeration-->
+             <div class="card" id="register">
+                <h2>Student Registeration</h2>
+
+                <input type="text" id="studentName" placeholder="Enter your name">
+                <input type="text" id="course" placeholder="Enter your course">
+                <br>
+                <button onclick="registerStudent()">Register</button>
+                <p id="registerationResult"></p>
+
+             </div>
+             <!--Interaction 5: Student Marks-->
+             <div class="card">
+                <h2>Search Course </h2>
+                <input type="text"id="search" placeholder="Search a course">
+                <button onclick="searchCourse()">Search</button>
+                <p id="searchResult"></p>
+
+             </div>
+
+             <!--Interaction 6:Marks Calculator-->
+             <div class ="card" id="marks">
+                <h2>Marks Calculator</h2>
+                <input type="number" id="m1" placeholder="Subject 1" min="0" max="100">
+                <input type="number" id="m2" placeholder="Subject 2" min="0" max="100">
+                <input type="number" id="m3" placeholder="Subject 3" min="0"max="100">
+                <br>
+                <button onclick="calculateMarks()">Calculate</button>
+             <p id="marksResult"></p>
+            </div>
+
+            <!--Interaction 7: Task List-->
+            <div class="card" id="tasks">
+                <h2>Student Task List</h2>
+                <input type="text" id="task" placeholder="Enter a task">
+                <button onclick="addTask()">Add Task</button>
+                <ul id="taskList"></ul>
+
+            </div>
+            <!--Interaction 8: Change Background-->
+            <div class="card">
+                <h2>Change Background Color</h2>
+                <button onclick="changeBackground('lightblue')">Blue</button>
+                <button onclick="changeBackground('lightgreen')">Green</button>
+                <button onclick="changeBackground('lightpink')">Pink</button>
+
+            </div>
+            <script>
+
+                // 1. Greeting
+    function greetStudent() {
+        let name = prompt("Enter your name:");
+
+        if (name && name.trim() !== "") {
+            document.getElementById("greeting").innerHTML =
+                "Welcome, " + name + "!";
+        }
+    }
+                //2. Dark mode
+                function toggleTheme(){
+                    document.body.classList.toggle("dark");
+                }
+                //3. live Clock
+                function showTime(){
+                    let now = new Date();
+                    document.getElementById("clock").innerHTML = now.toLoacaleTimeString();
+                
+                }
+                setInterval(showTime, 1000);
+                showTime();
+
+                //4. Student Registration 
+                function registerStudent() {
+                    let name = document.getElementById("studentName").value;
+                    let course = document.getElementById("course").value;
+
+                    if (name.trim() ===""|| course.trim()==="") {
+                        document.getElementById("registerationResult").innerHTML =
+                            "Student registered successfully!";
+                    } else {
+                        document.getElementById("registerationResult").innerHTML =
+                            "Please fill in all fields.";
+                    }
+                }
+
+                //5.cource search
+                function searchCourse(){
+                    let course = document.getElementById("search").value.toLowerCAse();
+                    let cources =[
+                        "c programming",
+                        "web technology",
+                        "dbms",
+                        "computer networks"
+                    ];
+                    if(courses.includes(course)){
+                        document.getAnimationsById("searchResult").innerHTML = "Course found: " + course;           
+                    } else {
+                        document.getAnimationsById("searchResult").innerHTML = "Course not found.";
+                    }
+                }
+
+                //6. Marks Calculator
+                function calculateMarks(){
+                    let a= document.getElementById("m1").value;
+                    let b= document.getElementById("m2").value;
+                    let c= document.ElementById("m3").value;
+
+                    if(a === "" || b=== "" || c === "" || Number(a) < 0 || Number(a) > 100 || Number(b) < 0 || Number(b) > 100 || Number(c) < 0 || Number(c) > 100){
+                        document.getElementById("marksResult").innerHTML = "Enetr marks from 0 to 100 for all subjects.";
+                        return;
+                    }
+
+                    let total = Number(a) + Number(b) + Number(c);
+
+                    let average = total / 3;
+                    document.getElementById("marksResult").innerHTML = "Total: " + total + "/300 <br>Average: " + average.toFixed(2) + "%";
+                }
+
+
+                //7. Add Task
+                function addTask(){
+                    let task = documnent.getElementById("task").value.trim();
+
+                    if(task === ""){
+                        alert("Please enter a task.");
+                        return;
+                    }
+
+                    let li = document.createElement("li");
+                    li.textContent = task + "";
+                        
+                    let done = document.createElement("button");
+                    done.textContent = "Done";
+                    done.onclick = function(){
+                        li.style.textdecoration = "line-through";
+                    };
+                    
+
+                    let remove = document.createElement("button");
+                    remove.textContent = "Delete";
+                    remove.onclick = function(){
+                        li.remove();
+                    };
+                    
+                    li.appendChild(done);
+                    li.appendChild(remove); 
+                    document.getElementByld("taskList").appendChild(li);
+                    document.getElementById("task").value = "";
+
+
+                    //8. change background color
+                    function changeBackground(color){
+                        document.body.style.backgroundCokor = color;
+                        
+                    }
+                    }
+                
+            </script>
+
+        </div>
+    </body>
+</html>
